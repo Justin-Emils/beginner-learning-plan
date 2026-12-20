@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "goal": {
+    "statement": "能不看教程写出带交互的个人站首页",
+    "target_level": "B",
+    "deadline": null,
+    "materials": [
+      {
+        "id": "M1",
+        "type": "video-course",
+        "title": "TypeScript 入门（148 集，线性语法课）",
+        "progress": "P49",
+        "note": "未覆盖 let/const、箭头函数、模块化、Promise/fetch —— 阶段补课要单列"
+      }
+    ]
+  },
+  "domains": [
+    {
+      "id": "ts",
+      "name": "TypeScript 语法",
+      "nodes": [
+        {
+          "id": "ts.var", "name": "变量与 let/const", "cluster": "基础",
+          "deps": [], "level": 1,
+          "mastery": 0.78, "confidence": 0.62,
+          "state": "solid", "coverage": "measured",
+          "instruments": ["choice", "code"],
+          "evidence": ["e01", "e02"],
+          "material_ref": "M1:P15-P20",
+          "note": "自己写过 let/const，未踩过 TDZ"
+        },
+        {
+          "id": "ts.type-annotation", "name": "类型注解", "cluster": "基础",
+          "deps": ["ts.var"], "level": 2,
+          "mastery": 0.66, "confidence": 0.5,
+          "state": "learning", "coverage": "measured",
+          "instruments": ["choice", "code"],
+          "evidence": ["e03", "e11"],
+          "material_ref": "M1:P19",
+          "note": "选对定义；自己写了 let sum:number=0 且用对"
+        },
+        {
+          "id": "ts.op", "name": "运算符与 === 比较", "cluster": "基础",
+          "deps": ["ts.var"], "level": 2,
+          "mastery": 0.5, "confidence": 0.22,
+          "state": "learning", "coverage": "measured",
+          "instruments": ["choice"],
+          "evidence": ["e04"],
+          "material_ref": "M1:P28-P35",
+          "note": "只有一道选择题，属 unresolved"
+        },
+        {
+          "id": "ts.cond", "name": "条件语句", "cluster": "控制流",
+          "deps": ["ts.op"], "level": 3,
+          "mastery": null, "confidence": 0,
+          "state": "unknown", "coverage": "untested",
+          "instruments": [], "evidence": [],
+          "material_ref": "M1:P36-P42", "note": ""
+        },
+        {
+          "id": "ts.loop", "name": "for 循环", "cluster": "控制流",
+          "deps": ["ts.var", "ts.op"], "level": 3,
+          "mastery": 0.62, "confidence": 0.45,
+          "state": "learning", "coverage": "measured",
+          "instruments": ["choice", "code"],
+          "evidence": ["e12", "e19"],
+          "material_ref": "M1:P43-P47",
+          "note": "选择题对；动手写出双重 i++，打印 9 且自己能说出 9"
+        },
+        {
+          "id": "ts.func", "name": "函数（声明/形参/return）", "cluster": "函数与对象",
+          "deps": ["ts.loop"], "level": 4,
+          "mastery": 0.2, "confidence": 0.18,
+          "state": "exposed", "coverage": "inferred",
+          "instruments": [],
+          "evidence": [],
+          "material_ref": "M1:P69-P88",
+          "note": "仅抄写过签名（含全角大括号），无本人产出；材料尚未走到"
+        }
+      ]
+    }
+  ],
+  "aptitudes": [
+    {
+      "id": "apt.read", "name": "读码/读图", "level": "B", "reusable": true,
+      "evidence": ["e05", "e06"], "note": "预测对、找错未做过（C）"
+    },
+    {
+      "id": "apt.tool", "name": "工具能力", "level": "B", "reusable": true,
+      "evidence": ["e07", "e08"], "note": "能自己 tsc+node 跑通并读输出；自查错未验证"
+    }
+  ],
+  "facts": {
+    "env": ["VSCode", "Node", "tsc", "命令行 npx tsc + node"],
+    "workstyle": [
+      "先看完再敲（需强制关掉视频重写）",
+      "卡住先问人 → 汇报阈值定 20 分钟"
+    ]
+  },
+  "convergence": {
+    "coverage_ratio": "5/6 必答点",
+    "unresolved": ["ts.op: 只有一道选择题"],
+    "contradictions": ["ts.loop: 选择对 / 动手错（已追一轮，他自认打印 9）"],
+    "confirmed_by": null,
+    "confirmed_at": null
+  },
+  "meta": {
+    "updated_at": "2026-12-17T22:20:00+0800",
+    "updated_by": "assessment",
+    "revision": 7,
+    "legacy": ["docs/用户画像/技术水平.md"]
+  }
+}
