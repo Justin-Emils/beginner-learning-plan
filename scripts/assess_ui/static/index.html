@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>摸底卷 · 先量清楚再排计划</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="app" data-state="loading">
+  <header class="bar">
+    <div class="bar-left">
+      <h1 id="quiz-title">摸底卷</h1>
+      <p id="quiz-sub" class="sub">加载中…</p>
+    </div>
+    <div class="bar-right">
+      <span id="counter" class="counter">–</span>
+      <div class="progress"><i id="bar"></i></div>
+    </div>
+  </header>
+
+  <section id="question-card" class="card" hidden>
+    <div class="tags">
+      <span id="q-dim" class="tag tag-dim"></span>
+      <span id="q-point" class="tag tag-point"></span>
+    </div>
+    <h2 id="q-prompt" class="prompt"></h2>
+    <p id="q-hint" class="hint"></p>
+    <div id="q-body" class="body"></div>
+
+    <div class="meta-row">
+      <div class="conf" role="group" aria-label="你有多确定">
+        <button type="button" data-conf="sure" class="conf-btn is-on">确定</button>
+        <button type="button" data-conf="guess" class="conf-btn">猜的</button>
+      </div>
+      <button type="button" id="idk" class="idk" title="这道题不是空白，是最有价值的数据">
+        不会 / 没接触
+      </button>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button type="button" id="prev" class="ghost">← 上一题</button>
+    <span id="status" class="status"></span>
+    <button type="button" id="next" class="primary">下一题 →</button>
+    <button type="button" id="submit" class="primary" hidden>提交答卷</button>
+  </nav>
+
+  <section id="done" class="card done" hidden>
+    <h2>交卷了。</h2>
+    <p id="done-text"></p>
+    <p class="hint">现在回到对话窗口说一句「交卷了」，助手会读 <code>answers.json</code> 接着算画像。</p>
+  </section>
+
+  <footer class="foot">
+    <span>不会就点「不会 / 没接触」——空白没有信息，「不会」才是信息。</span>
+  </footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
